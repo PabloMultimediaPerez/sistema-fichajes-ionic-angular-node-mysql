@@ -1,0 +1,81 @@
+#boton-anyadir-usuario{
+    display: block;
+    margin-left: 75%;
+    margin-top: 15px;
+    position: -webkit-sticky;  // required for Safari
+    position: sticky;
+    top: 0; // required as well.
+    z-index: 10;
+}
+
+.div-mostrar-usuarios {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    background-color: rgb(251, 251, 251);
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+.div-arriba {
+    display: flex;
+    //justify-content: space-between; /* Distribuye el nombre y los botones */
+    align-items: center;
+}
+
+.nombre-usuario {
+    display: flex;
+    gap: 10px;
+}
+
+/* Contenedor del botón de menú o de detalles */
+.boton-detalles-contenedor {
+    display: flex;
+    margin-left: auto; /* Coloca el botón a la derecha */
+}
+
+/* Contenedor de botones de edición y borrado */
+.div-botones-editar-borrar {
+    display: flex;
+    gap: 10px; /* Añade espacio entre los botones */
+}
+
+/* Botón de menú y de mostrar detalles */
+.boton-menu, .boton-detalles {
+    margin-left: auto; /* Alinea los botones a la derecha */
+}
+
+@media (max-width: 700px) {
+    #boton-anyadir-usuario{
+        margin-left: 65%;
+    }
+    .div-mostrar-usuarios {
+        max-width: 70%;
+    }
+}
+
+/* Ajustes para pantallas pequeñas */
+@media (max-width: 520px) {
+    #boton-anyadir-usuario{
+        margin-left: 55%;
+    }
+    .div-mostrar-usuarios {
+        max-width: 80%;
+    }
+
+    .div-botones-editar-borrar,
+    .boton-detalles {
+        display: none; /* Oculta botones en pantallas pequeñas */
+    }
+}
+/* Ajustes para pantallas pequeñas */
+@media (max-width: 350px) {
+    #boton-anyadir-usuario{
+        margin-left: 35%;
+    }
+}

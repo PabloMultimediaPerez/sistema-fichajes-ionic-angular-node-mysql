@@ -1,0 +1,33 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <!-- Botón para abrir el menú -->
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title *ngIf="numeroFichajes === 0" id="iniciar-fichaje-title">
+      Iniciar Fichaje
+    </ion-title>
+    <ion-title *ngIf="numeroFichajes > 0" id="finalizar-fichaje-title">
+      Finalizar Fichaje
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- MI CODIGO PROPIO:  -->
+  <ion-list *ngIf="numeroFichajes === 0" id="list-iniciar-fichaje"> 
+    <ion-item *ngFor="let trabajo of trabajos">
+      <ion-label>
+        <button (click)="iniciarFichaje($event)" value="{{ trabajo.Nombre }}" class="button-trabajo">{{ trabajo.Nombre }}</button>               
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <div *ngIf="usuario && numeroFichajes > 0" id="div-finalizar-fichaje">
+    <h3>Bienvenido, {{ usuario.Nombre }}</h3>
+    <p>Nombre de usuario: {{ usuario.Usuario }}</p>
+    <p *ngIf="job">Nombre del Trabajo actual: {{ job }}</p>
+    <p>Número de fichajes activos: {{ numeroFichajes }}</p>
+    <button *ngIf="fichajesRecientes.length > 0" (click)="finalizarFichajesRecientes()" class="button-trabajo">Finalizar fichaje actual</button>
+  </div>
+</ion-content>

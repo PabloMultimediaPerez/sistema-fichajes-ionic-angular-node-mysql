@@ -1,0 +1,152 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <!-- Botón para abrir el menú -->
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      Gestión Trabajos
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Botón para añadir usuario -->
+  <ion-button title="Añadir Trabajo" id="boton-anyadir-usuario"  [routerLink]="'/tabs/formulario'" [queryParams]="{ tipo: 'trabajo' }">
+    <ion-icon name="add"></ion-icon>Añadir Trabajo
+  </ion-button>
+  
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large"></ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- A partir de aqui mi codigo -->
+  
+  <div *ngFor="let trabajo of trabajos" class="div-mostrar-usuarios">
+    <div class="div-arriba">
+      <div class="nombre-usuario">
+        <!-- Si está en modo edición, muestra los inputs; si no, muestra los valores actuales -->
+        <ng-container *ngIf="trabajo.modoEdicion; else mostrarTrabajo">
+          <ion-item>
+            <ion-input 
+              placeholder="{{ trabajo.Trabajo }}" 
+              [(ngModel)]="trabajo.editNombre">
+            </ion-input>
+          </ion-item>
+        </ng-container>
+        <ng-template #mostrarTrabajo>
+          <h4>Trabajo: {{ trabajo.Nombre }}</h4>
+        </ng-template>
+  
+        <!-- Botón para mostrar detalles (sin cambios) -->
+        <ion-button *ngIf="!isMobileScreen" (click)="toggleDetalles(trabajo)" title="Mostrar Detalles">
+          <ion-icon slot="icon-only" name="eye"></ion-icon>
+        </ion-button>
+      </div>
+  
+      <!-- Botón de menú y opciones de edición -->
+      <div class="boton-detalles-contenedor">
+        <ion-button *ngIf="isMobileScreen" class="boton-menu" (click)="toggleMenu(trabajo)" title="Opciones">
+          <ion-icon slot="icon-only" name="ellipsis-vertical"></ion-icon>
+        </ion-button>
+      </div>
+  
+      <!-- Botones de Editar, Guardar y Cancelar según el modo de edición -->
+      <div *ngIf="!isMobileScreen" class="div-botones-editar-borrar">
+        <!-- Botón Editar / Guardar -->
+        <ion-button 
+          color="warning" 
+          title="Editar Trabajo" 
+          class="boton-editar" 
+          *ngIf="!trabajo.modoEdicion"
+          (click)="entrarModoEdicion(trabajo)">
+          <ion-icon color="light" slot="icon-only" name="pencil"></ion-icon>
+        </ion-button>
+        <ion-button 
+          color="success" 
+          title="Confirmar Edicion" 
+          class="boton-guardar" 
+          *ngIf="trabajo.modoEdicion"
+          (click)="guardarCambios(trabajo)">
+          <ion-icon slot="icon-only" name="checkmark"></ion-icon>
+        </ion-button>
+        
+        <!-- Botón Borrar / Cancelar -->
+        <ion-button 
+          *ngIf="!trabajo.modoEdicion; else cancelarEdicionTemplate" 
+          color="danger" 
+          title="Borrar Trabajo" 
+          class="boton-borrar"
+          (click)="borrarTrabajo(trabajo.IdTrabajo)">
+          <ion-icon slot="icon-only" name="trash"></ion-icon>
+        </ion-button>
+        <ng-template #cancelarEdicionTemplate>
+          <ion-button 
+            color="medium" 
+            title="Cancelar Edición" 
+            class="boton-cancelar"
+            (click)="cancelarEdicion(trabajo)">
+            <ion-icon slot="icon-only" name="close-circle"></ion-icon>
+          </ion-button>
+        </ng-template>
+      </div>
+    </div>
+  
+    <!-- Menú desplegable en pantallas pequeñas (sin cambios) -->
+    <div *ngIf="trabajo.menuAbierto && isMobileScreen" class="menu-opciones">
+      <ion-button (click)="toggleDetalles(trabajo)" title="Mostrar Detalles">
+        <ion-icon slot="icon-only" name="eye"></ion-icon>
+      </ion-button>
+      <!-- Botón Editar / Guardar -->
+      <ion-button 
+        color="warning" 
+        title="Editar Trabajo" 
+        class="boton-editar" 
+        *ngIf="!trabajo.modoEdicion"
+        (click)="entrarModoEdicion(trabajo)">
+        <ion-icon color="light" slot="icon-only" name="pencil"></ion-icon>
+      </ion-button>
+      <ion-button 
+        color="success" 
+        title="Confirmar Edicion" 
+        class="boton-guardar" 
+        *ngIf="trabajo.modoEdicion"
+        (click)="guardarCambios(trabajo)">
+        <ion-icon slot="icon-only" name="checkmark"></ion-icon>
+      </ion-button>
+      <!-- Botón Borrar / Cancelar -->
+      <ion-button 
+        *ngIf="!trabajo.modoEdicion; else cancelarEdicionTemplate" 
+        color="danger" 
+        title="Borrar Trabajo" 
+        class="boton-borrar"
+        (click)="borrarTrabajo(trabajo.IdTrabajo)">
+        <ion-icon slot="icon-only" name="trash"></ion-icon>
+      </ion-button>
+      <ng-template #cancelarEdicionTemplate>
+        <ion-button 
+          color="medium" 
+          title="Cancelar Edición" 
+          class="boton-cancelar"
+          (click)="cancelarEdicion(trabajo)">
+          <ion-icon slot="icon-only" name="close-circle"></ion-icon>
+        </ion-button>
+      </ng-template>
+    </div>
+  
+    <!-- Div de detalles del usuario (edición solo en modo edición) -->
+    <div *ngIf="trabajo.mostrarDetalles" class="div-mostrar-detalles-usuarios">
+      <ion-item>
+        <ion-input 
+          label="ID:" 
+          placeholder="El ID no se puede editar" 
+          [value]="trabajo.IdTrabajo"
+          readonly>
+        </ion-input>
+      </ion-item>
+    </div>
+  </div>
+
+</ion-content>

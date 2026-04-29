@@ -1,0 +1,564 @@
+openapi: 3.0.0
+info:
+  title: API de Gestión
+  description: "API para gestionar usuarios, fichajes, trabajos, claves API y autenticació\
+    n."
+  version: 1.0.0
+servers:
+- url: http://localhost:8080
+  description: Servidor local
+paths:
+  /usuarios:
+    get:
+      tags:
+      - Usuarios
+      summary: Obtener la lista de usuarios
+      operationId: usuariosGET
+      responses:
+        "200":
+          description: Lista de usuarios
+      x-swagger-router-controller: Usuarios
+    post:
+      tags:
+      - Usuarios
+      summary: Crear un nuevo usuario
+      operationId: usuariosPOST
+      requestBody:
+        description: Datos del nuevo usuario
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UsuarioSinID'
+        required: true
+      responses:
+        "201":
+          description: Usuario creado
+      x-swagger-router-controller: Usuarios
+  /usuarios/{idUsuario}:
+    get:
+      tags:
+      - Usuarios
+      summary: Obtener un usuario por su ID
+      operationId: usuariosIdUsuarioGET
+      parameters:
+      - name: idUsuario
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: integer
+      responses:
+        "200":
+          description: Usuario encontrado
+        "404":
+          description: Usuario no encontrado
+      x-swagger-router-controller: Usuarios
+    put:
+      tags:
+      - Usuarios
+      summary: Actualizar un usuario
+      operationId: usuariosIdUsuarioPUT
+      parameters:
+      - name: idUsuario
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: integer
+      requestBody:
+        description: Datos a actualizar del usuario
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UsuarioSinID'
+        required: true
+      responses:
+        "200":
+          description: Usuario actualizado
+      x-swagger-router-controller: Usuarios
+    delete:
+      tags:
+      - Usuarios
+      summary: Eliminar un usuario
+      operationId: usuariosIdUsuarioDELETE
+      parameters:
+      - name: idUsuario
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: integer
+      responses:
+        "200":
+          description: Usuario eliminado
+      x-swagger-router-controller: Usuarios
+  /trabajos:
+    get:
+      tags:
+      - Trabajos
+      summary: Obtener la lista de trabajos
+      operationId: trabajosGET
+      responses:
+        "200":
+          description: Lista de trabajos
+      x-swagger-router-controller: Trabajos
+    post:
+      tags:
+      - Trabajos
+      summary: Crear un nuevo trabajo
+      operationId: trabajosPOST
+      requestBody:
+        description: Datos del nuevo trabajo
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TrabajoSinID'
+        required: true
+      responses:
+        "201":
+          description: Trabajo creado
+      x-swagger-router-controller: Trabajos
+  /trabajos/nombre/{Nombre}:
+    get:
+      tags:
+      - Trabajos
+      summary: Obtener un trabajo por nombre
+      operationId: trabajosNombreTrabajoGET
+      parameters:
+      - name: Nombre
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Nombre del trabajo a buscar
+      responses:
+        "200":
+          description: Trabajo encontrado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  IdTrabajo:
+                    type: integer
+                  Nombre:
+                    type: string
+        "404":
+          description: Trabajo no encontrado
+      x-swagger-router-controller: Trabajos 
+  /trabajos/{idTrabajo}:
+    get:
+      tags:
+      - Trabajos
+      summary: Obtener un trabajo por su ID
+      operationId: trabajosIdTrabajoGET
+      parameters:
+      - name: idTrabajo
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: integer
+      responses:
+        "200":
+          description: Trabajo encontrado
+        "404":
+          description: Trabajo no encontrado
+      x-swagger-router-controller: Trabajos
+    put:
+      tags:
+      - Trabajos
+      summary: Actualizar un trabajo
+      operationId: trabajosIdTrabajoPUT
+      parameters:
+      - name: idTrabajo
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: integer
+      requestBody:
+        description: Datos a actualizar del trabajo
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TrabajoSinID'
+        required: true
+      responses:
+        "200":
+          description: Trabajo actualizado
+      x-swagger-router-controller: Trabajos
+    delete:
+      tags:
+      - Trabajos
+      summary: Eliminar un trabajo
+      operationId: trabajosIdTrabajoDELETE
+      parameters:
+      - name: idTrabajo
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: integer
+      responses:
+        "200":
+          description: Trabajo eliminado
+      x-swagger-router-controller: Trabajos
+  /fichajes:
+    get:
+      tags:
+      - Fichajes
+      summary: Obtener todos los fichajes
+      operationId: fichajesGET
+      responses:
+        "200":
+          description: Lista de fichajes
+      x-swagger-router-controller: Fichajes
+    post:
+      tags:
+      - Fichajes
+      summary: Crear un nuevo fichaje
+      operationId: fichajesPOST
+      requestBody:
+        description: Datos del nuevo fichaje
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FichajeSinID'
+        required: true
+      responses:
+        "201":
+          description: Fichaje creado
+      x-swagger-router-controller: Fichajes
+  /fichajes/finalizar/{idFichaje}:
+    put:
+      tags:
+      - Fichajes
+      summary: Finalizar un fichaje
+      operationId: fichajesFinalizarFichajePUT
+      parameters:
+      - name: idFichaje
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: integer
+      requestBody:
+        description: Datos a actualizar del fichaje
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FichajeFinalizar'
+        required: true
+      responses:
+        "200":
+          description: Fichaje actualizado
+      x-swagger-router-controller: Fichajes
+  /fichajes/usuario/{idUsuario}:
+    get:
+      tags:
+      - Fichajes
+      summary: Obtener un fichaje por IdUsuario
+      operationId: fichajesIdUsuarioGET
+      parameters:
+      - name: idUsuario
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: integer
+      responses:
+        "200":
+          description: Fichaje encontrado
+        "404":
+          description: Fichaje no encontrado
+      x-swagger-router-controller: Fichajes
+  /fichajes/{idFichaje}:
+    get:
+      tags:
+      - Fichajes
+      summary: Obtener un fichaje por su ID
+      operationId: fichajesIdFichajeGET
+      parameters:
+      - name: idFichaje
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: integer
+      responses:
+        "200":
+          description: Fichaje encontrado
+        "404":
+          description: Fichaje no encontrado
+      x-swagger-router-controller: Fichajes
+    put:
+      tags:
+      - Fichajes
+      summary: Actualizar un fichaje
+      operationId: fichajesIdFichajePUT
+      parameters:
+      - name: idFichaje
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: integer
+      requestBody:
+        description: Datos a actualizar del fichaje
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Fichaje'
+        required: true
+      responses:
+        "200":
+          description: Fichaje actualizado
+      x-swagger-router-controller: Fichajes
+    delete:
+      tags:
+      - Fichajes
+      summary: Eliminar un fichaje
+      operationId: fichajesIdFichajeDELETE
+      parameters:
+      - name: idFichaje
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: integer
+      responses:
+        "200":
+          description: Fichaje eliminado
+      x-swagger-router-controller: Fichajes
+  /apikeys:
+    get:
+      tags:
+      - ApiKeys
+      summary: Obtener todas las claves API
+      operationId: apikeysGET
+      responses:
+        "200":
+          description: Lista de claves API
+      x-swagger-router-controller: ApiKeys
+    post:
+      tags:
+      - ApiKeys
+      summary: Crear una nueva clave API
+      operationId: apikeysPOST
+      requestBody:
+        description: Datos de la nueva clave API
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApiKey'
+        required: true
+      responses:
+        "201":
+          description: Clave API creada
+      x-swagger-router-controller: ApiKeys
+  /apikeys/{idKey}:
+    get:
+      tags:
+      - ApiKeys
+      summary: Obtener una clave API por su ID
+      operationId: apikeysIdKeyGET
+      parameters:
+      - name: idKey
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: integer
+      responses:
+        "200":
+          description: Clave API encontrada
+        "404":
+          description: Clave API no encontrada
+      x-swagger-router-controller: ApiKeys
+    put:
+      tags:
+      - ApiKeys
+      summary: Actualizar una clave API
+      operationId: apikeysIdKeyPUT
+      parameters:
+      - name: idKey
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: integer
+      requestBody:
+        description: Datos a actualizar de la clave API
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApiKey'
+        required: true
+      responses:
+        "200":
+          description: Clave API actualizada
+      x-swagger-router-controller: ApiKeys
+    delete:
+      tags:
+      - ApiKeys
+      summary: Eliminar una clave API
+      operationId: apikeysIdKeyDELETE
+      parameters:
+      - name: idKey
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: integer
+      responses:
+        "200":
+          description: Clave API eliminada
+      x-swagger-router-controller: ApiKeys
+  /login:
+    post:
+      tags:
+      - Autenticación
+      summary: Autenticar a un usuario
+      operationId: loginPOST
+      requestBody:
+        description: Credenciales del usuario
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+        required: true
+      responses:
+        "200":
+          description: Usuario autenticado
+        "401":
+          description: Credenciales inválidas
+      x-swagger-router-controller: Autenticacin
+components:
+  schemas:
+    Usuario:
+      required:
+      - Nombre
+      type: object
+      properties:
+        IdUsuario:
+          type: integer
+        Nombre:
+          type: string
+        Usuario:
+          type: string
+        Clave:
+          type: string
+    UsuarioSinID:
+      type: object
+      properties:
+        Nombre:
+          type: string
+        Usuario:
+          type: string
+        Clave:
+          type: string
+    Trabajo:
+      required:
+      - Nombre
+      type: object
+      properties:
+        IdTrabajo:
+          type: integer
+        Nombre:
+          type: string
+    TrabajoSinID:
+      required:
+      - Nombre
+      type: object
+      properties:
+        Nombre:
+          type: string          
+    Fichaje:
+      type: object
+      properties:
+        IdFichaje:
+          type: integer
+        FechaHoraEntrada:
+          type: string
+        FechaHoraSalida:
+          type: string
+          nullable: true
+        HorasTrabajadas:
+          type: integer
+          nullable: true
+        IdTrabajo:
+          type: integer
+        IdUsuario:
+          type: integer
+        GeolocalizacionLatitud:
+          type: number
+          format: float
+          nullable: true
+        GeolocalizacionLongitud:
+          type: number
+          format: float
+          nullable: true
+    FichajeSinID:
+      type: object
+      properties:
+        FechaHoraEntrada:
+          type: string
+        FechaHoraSalida:
+          type: string
+          nullable: true
+        HorasTrabajadas:
+          type: integer
+          nullable: true
+        IdTrabajo:
+          type: integer
+        IdUsuario:
+          type: integer
+        GeolocalizacionLatitud:
+          type: number
+          format: float
+          nullable: true
+        GeolocalizacionLongitud:
+          type: number
+          format: float
+          nullable: true
+    FichajeFinalizar:
+      type: object
+      properties:
+        FechaHoraSalida:
+          type: string
+        HorasTrabajadas:
+          type: integer
+    ApiKey:
+      required:
+      - Key
+      type: object
+      properties:
+        idKey:
+          type: integer
+        Key:
+          type: string
+    Login:
+      required:
+      - Clave
+      - Usuario
+      type: object
+      properties:
+        Usuario:
+          type: string
+        Clave:
+          type: string

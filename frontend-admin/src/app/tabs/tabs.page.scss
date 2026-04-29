@@ -1,0 +1,6 @@
+/* Ajustes para pantallas pequeñas */
+@media (max-width: 440px) { // Apurando se podría ocultar en 435px
+    .ion-tab-bar{
+        display: none;
+    }
+}

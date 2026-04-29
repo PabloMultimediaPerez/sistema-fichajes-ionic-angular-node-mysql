@@ -1,0 +1,32 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <!-- Botón para abrir el menú -->
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      Consultar Fichaje
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- MI CODIGO PROPIO:  -->
+  <div class="contenedor-fichaje">
+    <div *ngFor="let fichaje of fichajesActivosConTrabajo" class="subcontenedor-fichaje">      
+      <h2>Fichaje {{ fichaje.IdFichaje }}</h2>
+      <h4>Fecha-Hora Entrada:</h4><a>{{ fichaje.FechaHoraEntrada }}</a>
+      <h4>Fecha-Hora Salida:</h4><a>{{ fichaje.FechaHoraSalida }}</a>
+      <h4>Trabajo:</h4><a>{{ fichaje.NombreTrabajo }}</a>
+      <h4>Georeferenciación:</h4><a id="GeolocalizacionLugar">{{ fichaje.GeolocalizacionLugar }}</a>
+    </div>
+  </div>
+</ion-content>
+
+<!-- <div class="subcontenedor-fichaje">      
+  <h2>Fichaje 3</h2>
+  <h4>Fecha-Hora Entrada:</h4><a>2024-10-30 18:54:27</a>
+  <h4>Fecha-Hora Salida:</h4><a>2024-10-30 20:54:27</a>
+  <h4>Trabajo:</h4><a>Recoger patatas</a>
+  <h4>Georeferenciciación:</h4><a>Rojales</a>
+</div> -->

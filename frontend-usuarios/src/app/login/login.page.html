@@ -1,0 +1,23 @@
+<ion-header>
+  <ion-toolbar>
+    <!-- Botón para abrir el menú -->
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Login</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="div-formulario">  
+    <h4>Iniciar Sesión</h4>  
+    <ion-list>
+      <ion-input label="Usuario" [(ngModel)]="usuario" label-placement="floating" fill="outline" placeholder="Enter Usuario"></ion-input>
+      <br/>
+      <ion-input label="Clave" [(ngModel)]="clave" label-placement="floating" fill="outline" placeholder="Enter Clave" type="password"></ion-input>
+    </ion-list>
+
+    <ion-button class="button-trabajo" (click)="login()">Confirmar</ion-button>
+    <ion-button class="button-trabajo" (click)="borrarTextoInputs()">Borrar</ion-button>
+  </div>
+</ion-content>

@@ -1,0 +1,42 @@
+h4{
+    color: rgb(78, 78, 78);
+    padding-left: 7px;
+}
+
+.contenedor-fichaje{
+    display: flex;
+    flex-direction: column; /* Pone los divs en columna */
+    gap: 10px; /* Espacio entre cada div */
+    width: 100%; /* Asegura que ocupe el ancho del contenedor */
+    max-width: 600px; /* Ancho máximo para un diseño responsive */
+    margin: 0 auto; /* Centra el contenedor */
+}
+  
+.subcontenedor-fichaje {
+    background-color: #e0e0e0;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3); /* Sombra */
+}
+
+.subcontenedor-fichaje a{
+    padding-left: 25px;
+}
+
+#GeolocalizacionLugar {
+    font-size: 12px;
+    justify-content: left;
+    padding-left: 5px;
+}
+
+/* Cambiar en pantallas pequeñas */
+@media (max-width: 700px) {
+
+    .contenedor-fichaje{
+        max-width: 60%; /* Ancho máximo para un diseño responsive */
+    }
+}
+
+  

@@ -1,0 +1,101 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <!-- Botón para abrir el menú -->
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      Gestión Fichajes
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+  <ion-content [fullscreen]="true">
+    <ion-searchbar
+    [debounce]="1000"
+    (ionInput)="handleInput($event)"
+    id="searchbar"
+    [(ngModel)]="searchQuery"
+    placeholder="Introduce un Usuario">
+  </ion-searchbar>
+
+  <ion-list id="searchbar-results-list" *ngIf="showResults && results.length > 0">
+    <ion-item *ngFor="let result of results" (click)="selectResult(result)">
+      <ion-label>{{ result.Usuario }}</ion-label>
+    </ion-item>
+  </ion-list>
+
+  <div class="div-filtro-fechas">
+    <div class="div-date-1">
+      <h5>Fecha y Hora entrada:</h5>
+      <ion-datetime-button datetime="FechaHoraEntrada"></ion-datetime-button>
+      <ion-modal [keepContentsMounted]="true">
+        <ng-template>
+          <ion-datetime id="FechaHoraEntrada" (ionChange)="onFechaEntradaChange($event)"></ion-datetime>
+        </ng-template>
+      </ion-modal>
+      <br />
+      <ion-toggle [checked]="aplicarFiltroEntrada" (ionChange)="toggleFiltroEntrada($event)">
+        Aplicar Filtro
+      </ion-toggle>
+      <br />
+    </div>
+  
+    <br />
+  
+    <div class="div-date-2">
+      <h5>Fecha y Hora Salida:</h5>
+      <ion-datetime-button datetime="FechaHoraSalida"></ion-datetime-button>
+      <ion-modal [keepContentsMounted]="true">
+        <ng-template>
+          <ion-datetime id="FechaHoraSalida" (ionChange)="onFechaSalidaChange($event)"></ion-datetime>
+        </ng-template>
+      </ion-modal>
+      <br />
+      <ion-toggle [checked]="aplicarFiltroSalida" (ionChange)="toggleFiltroSalida($event)">
+        Aplicar Filtro
+      </ion-toggle>
+      <br />
+    </div>
+  </div>  
+
+  <div *ngIf="fichajesFiltrados.length > 0; else TodosFichajes">
+    <div class="contenedor-fichaje">
+      <div *ngFor="let fichaje of fichajesFiltrados" class="subcontenedor-fichaje">
+        <h2>Fichaje {{ fichaje.IdFichaje }}</h2>
+        <h4>Usuario:</h4><a>{{ fichaje.Usuario }}</a>
+        <h4>Fecha-Hora Entrada:</h4><a>{{ fichaje.FechaHoraEntrada }}</a>
+        <h4>Fecha-Hora Salida:</h4><a>{{ fichaje.FechaHoraSalida }}</a>
+        <h4>Trabajo:</h4><a>{{ fichaje.NombreTrabajo }}</a>
+        <h4>Georeferenciación:</h4><a id="GeolocalizacionLugar">{{ fichaje.GeolocalizacionLugar }}</a>
+        <h4>Ver Georeferenciación en el Mapa:</h4>
+        <ion-button title="Ver Mapa" [routerLink]="'/tabs/mapa'" [queryParams]="{ lat: fichaje.GeolocalizacionLatitud, lon: fichaje.GeolocalizacionLongitud }">
+          <ion-icon slot="icon-only" name="location"></ion-icon>
+        </ion-button>        
+      </div>
+    </div>
+  </div>
+
+  <ng-template #TodosFichajes>
+    <div *ngIf="fichajesConTrabajoUsuario.length > 0; else noFichajes">
+      <div class="contenedor-fichaje">
+        <div *ngFor="let fichaje of fichajesConTrabajoUsuario" class="subcontenedor-fichaje">
+          <h2>Fichaje {{ fichaje.IdFichaje }}</h2>
+          <h4>Usuario:</h4><a>{{ fichaje.Usuario }}</a>
+          <h4>Fecha-Hora Entrada:</h4><a>{{ fichaje.FechaHoraEntrada }}</a>
+          <h4>Fecha-Hora Salida:</h4><a>{{ fichaje.FechaHoraSalida }}</a>
+          <h4>Trabajo:</h4><a>{{ fichaje.NombreTrabajo }}</a>
+          <h4>Georeferenciación:</h4><a id="GeolocalizacionLugar">{{ fichaje.GeolocalizacionLugar }}</a>
+          <h4>Ver Georeferenciación en el Mapa:</h4>
+          <ion-button title="Ver Mapa" [routerLink]="'/tabs/mapa'" [queryParams]="{ lat: fichaje.GeolocalizacionLatitud, lon: fichaje.GeolocalizacionLongitud }">
+            <ion-icon slot="icon-only" name="location"></ion-icon>
+          </ion-button>          
+        </div>
+      </div>
+    </div>  
+  </ng-template> 
+  
+  <ng-template #noFichajes>
+    <p>No se encontraron fichajes para este usuario.</p>
+  </ng-template> 
+</ion-content>

@@ -1,0 +1,41 @@
+.button-trabajo{
+    border-radius: 5px; /* Esquinas redondeadas, opcional */
+    background-color: rgb(11, 101, 220);
+    color: white;
+    width: 12em;
+    height: 2em;
+    font-size: 14px;
+}
+
+#div-finalizar-fichaje{
+    display: flex;
+    flex-direction: column; /* Pone los divs en columna */
+    gap: 10px; /* Espacio entre cada div */
+    width: 100%; /* Asegura que ocupe el ancho del contenedor */
+    max-width: 600px; /* Ancho máximo para un diseño responsive */
+    margin: 0 auto; /* Centra el contenedor */
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    background-color: rgb(251, 251, 251);
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3); /* Sombra */
+
+}
+
+/* Cambiar en pantallas pequeñas */
+@media (max-width: 700px) {
+
+    #div-finalizar-fichaje{
+        max-width: 60%; /* Ancho máximo para un diseño responsive */
+    }
+}
+
+/* Cambiar en pantallas aun mas pequeñas */
+@media (max-width: 327px) {
+    .button-trabajo{
+        height: 3.5em;
+        padding: 5px;
+        max-width: 8em;
+    }
+}

@@ -1,0 +1,65 @@
+﻿services:
+  db:
+    image: mysql:8.0
+    container_name: practicaionic-db
+    restart: unless-stopped
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: api_dism
+      MYSQL_USER: dism
+      MYSQL_PASSWORD: usuario
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    container_name: practicaionic-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: dism
+      DB_PASSWORD: usuario
+      DB_NAME: api_dism
+    ports:
+      - "8080:8080"
+
+  app-usuarios:
+    build:
+      context: ./frontend-usuarios
+    container_name: practicaionic-app-usuarios
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+    ports:
+      - "8100:8100"
+
+  app-admin:
+    build:
+      context: ./frontend-admin
+    container_name: practicaionic-app-admin
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+    ports:
+      - "8101:8101"
+
+volumes:
+  mysql_data:

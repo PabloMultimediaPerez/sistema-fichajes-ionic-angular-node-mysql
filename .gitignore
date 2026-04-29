@@ -1,0 +1,49 @@
+# Dependencias
+**/node_modules/
+
+# Salidas de build
+**/www/
+**/dist/
+**/out-tsc/
+**/.angular/
+**/.angular/cache/
+**/coverage/
+**/.ionic/
+**/.sass-cache/
+
+# Plataformas y plugins Ionic/Capacitor
+**/platforms/
+**/plugins/
+
+# Logs y temporales
+*.log
+log.txt
+*.tmp
+*.tmp.*
+*.sw[mnpcod]
+*~
+
+# IDEs
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+**/.history/
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+*.launch
+
+# Sistema
+.DS_Store
+Thumbs.db
+$RECYCLE.BIN/
+
+# Artefactos locales que no conviene publicar por defecto
+*.zip
+*.sqlite
+
